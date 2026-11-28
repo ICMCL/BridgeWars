@@ -27,4 +27,6 @@ execute if items entity @s container.23 *[!custom_data~{zq_shop:1}] run item rep
 execute if items entity @s container.24 *[!custom_data~{zq_shop:1}] run item replace entity @s container.24 with air
 execute if items entity @s container.25 *[!custom_data~{zq_shop:1}] run item replace entity @s container.25 with air
 execute if items entity @s container.26 *[!custom_data~{zq_shop:1}] run item replace entity @s container.26 with air
+execute if entity @s[tag=zq_store_red] run scoreboard players set #stock_red zq_var 1
+execute if entity @s[tag=zq_store_blue] run scoreboard players set #stock_blue zq_var 1
 execute at @s run tellraw @a[distance=..5] {text:"商店不接受存物：放入的非商品物品已销毁，不会返还。",color:"red"}

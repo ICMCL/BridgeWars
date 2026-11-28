@@ -1,2 +1,2 @@
-$function zq:kit/count {item:'$(wi)'}
+$function zq:kit/count {item:'$(team)_concrete'}
 $execute if score #n zq_var matches ..31 run give @s $(wi) 1

@@ -1,3 +1,6 @@
+execute if items entity @s contents *[custom_data~{zq_shop:1}] run scoreboard players set #stock_red zq_var 1
+execute if items entity @s contents *[custom_data~{zq_shop:1}] run scoreboard players set #stock_blue zq_var 1
+execute if items entity @s contents *[custom_data~{zq_shop:1}] run return run kill @s
 execute on origin if entity @s[gamemode=creative] run return 0
 execute store result score @s zq_tmp run data get entity @s Age
 execute if score @s zq_tmp matches 40.. run return run kill @s

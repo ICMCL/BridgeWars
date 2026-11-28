@@ -19,12 +19,10 @@ execute as @a[scores={zq_time=1..}] run function zq:cfg/apply_times
 # 右键道具
 execute as @a[scores={zq_use=1..}] at @s run function zq:skill/use
 
-# 禁止丢弃：丢出的物品还给丢的人，2 秒没捡回就删除
+# 禁止丢弃：商店图标直接删除（零 NBT 扫描），普通物品还给丢的人，2 秒没捡回就删除
 execute in zq:arena as @a at @s run function zq:shop/container_tick
-execute in zq:arena run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{zq_shop:1}}}}]
-execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{zq_shop:1}}}}]
 execute as @e[type=item] run function zq:util/item
 
-execute in minecraft:overworld run function zq:lobby/tick
+execute in minecraft:overworld if entity @a[distance=0..] run function zq:lobby/tick
 execute if score #running zq_var matches 1 in zq:arena run function zq:game/tick
 execute if score #endt zq_var matches 1.. run function zq:game/end_tick

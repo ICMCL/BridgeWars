@@ -9,6 +9,8 @@ scoreboard players set #sec zq_var 0
 scoreboard players set #p zq_var 0
 scoreboard players set #pbusy zq_var 0
 scoreboard players set #psl zq_var 0
+scoreboard players set #stock_red zq_var 0
+scoreboard players set #stock_blue zq_var 0
 scoreboard players set #sudden zq_var 0
 scoreboard players set #pz zq_var 0
 scoreboard players set #red_flag zq_var 0

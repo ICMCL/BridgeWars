@@ -35,3 +35,8 @@ summon marker 34.5 101 0.5 {Tags:["zq_spawn_blue","zq_m"],Rotation:[90f,0f]}
 function zq:map/npc {x:34.5,r:"90",t:"blue"}
 # 只保存原生岛体，保护恢复不会覆盖玩家搭建的方块或带回已拿走的旗帜
 function zq:map/templates {y0:97,y1:100}
+# 同维度直接写入保护缓存，开局立即可用，不依赖主世界区块状态
+fill -46 -64 -4 -30 -61 4 air
+fill 29 -64 -4 45 -61 4 air
+execute store success score #islands_cached zq_var run clone -46 97 -4 -30 100 4 -46 -64 -4 filtered #zq:island force
+execute if score #islands_cached zq_var matches 1 store success score #islands_cached zq_var run clone 29 97 -4 45 100 4 29 -64 -4 filtered #zq:island force

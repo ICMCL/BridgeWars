@@ -72,6 +72,8 @@ data modify storage zq:t blue set value {team:'blue',name:'蓝队',color:'blue',
 function zq:cfg/templates
 # 清空商店容器旧图标，游戏 tick 会自动补齐最新商品图标
 execute in zq:arena as @e[type=chest_minecart,tag=zq_m] run data modify entity @s Items set value []
+scoreboard players set #stock_red zq_var 1
+scoreboard players set #stock_blue zq_var 1
 scoreboard players display name r_coin zq_side {text:"红队金币",color:"red"}
 scoreboard players display name b_coin zq_side {text:"蓝队金币",color:"blue"}
 scoreboard players display name time zq_side {text:"已进行(秒)",color:"gray"}
