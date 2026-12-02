@@ -28,6 +28,7 @@ execute if score #m4 zq_var matches 2 as @e[type=chest_minecart,tag=zq_store_blu
 execute as @e[type=arrow,tag=!zq_chk] run function zq:arrow/check
 execute as @e[type=arrow,tag=zq_erase] at @s run function zq:arrow/tick
 execute as @a[scores={zq_foot=1..},gamemode=adventure] at @s run function zq:skill/foot_tick
+execute as @a[tag=zq_ingame,gamemode=adventure] run function zq:player/invis
 execute as @e[type=marker,tag=zq_plat] at @s run function zq:skill/plat_tick
 scoreboard players operation #m10 zq_var = #t zq_var
 scoreboard players operation #m10 zq_var %= #10 zq_const

@@ -1,0 +1,6 @@
+# 非扛旗且隐身时隐藏职业盔甲；否则还原（仅状态切换时调宏）
+execute if entity @s[tag=!zq_carry] if predicate {type:"minecraft:entity_properties",entity:"this",predicate:{effects:{"minecraft:invisibility":{}}}} run return run execute if items entity @s armor.* *[custom_data~{zq_kit:1b},!custom_data~{zq_invis:1b}] run function zq:player/invis_set {m:'!custom_data~{zq_invis:1b}',ha:'zq:invisible',hs:'minecraft:intentionally_empty',a:'zq:invisible',s:'minecraft:intentionally_empty',cd:'zq_kit:1b,zq_invis:1b'}
+execute unless items entity @s armor.* *[custom_data~{zq_invis:1b}] run return 0
+execute if score @s zq_cls matches 1 run return run function zq:player/invis_set {m:'custom_data~{zq_invis:1b}',ha:'minecraft:leather',hs:'minecraft:item.armor.equip_leather',a:'minecraft:iron',s:'minecraft:item.armor.equip_iron',cd:'zq_kit:1b'}
+execute if score @s zq_cls matches 3 run return run function zq:player/invis_set {m:'custom_data~{zq_invis:1b}',ha:'minecraft:leather',hs:'minecraft:item.armor.equip_leather',a:'minecraft:chainmail',s:'minecraft:item.armor.equip_chain',cd:'zq_kit:1b'}
+function zq:player/invis_set {m:'custom_data~{zq_invis:1b}',ha:'minecraft:leather',hs:'minecraft:item.armor.equip_leather',a:'minecraft:leather',s:'minecraft:item.armor.equip_leather',cd:'zq_kit:1b'}

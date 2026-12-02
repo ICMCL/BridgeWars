@@ -1,7 +1,7 @@
 $function zq:shop/icon {team:"$(team)",slot:0,id:1,model:"splash_potion",name:"伤害药水 II · 6 金币",desc:"喷溅型瞬间伤害 II"}
 $function zq:shop/icon {team:"$(team)",slot:1,id:2,model:"tipped_arrow",name:"消除方块箭 ×3 · 5 金币",desc:"耐久 10，向前钻穿玩家方块"}
 $function zq:shop/icon {team:"$(team)",slot:2,id:3,model:"fire_charge",name:"烈焰弹 · 2 金币",desc:"右键发射，只击退，不破坏方块"}
-$function zq:shop/icon {team:"$(team)",slot:3,id:4,model:"potion",name:"隐身药水 · 8 金币",desc:"3 分钟隐身，盔甲仍可见"}
+$function zq:shop/icon {team:"$(team)",slot:3,id:4,model:"potion",name:"隐身药水 · 8 金币",desc:"3 分钟隐身，同时隐藏盔甲"}
 $function zq:shop/icon {team:"$(team)",slot:4,id:5,model:"tnt",name:"TNT 炸弹 · 6 金币",desc:"1.5 秒引爆，破坏玩家方块，不破坏岛屿"}
 $function zq:shop/icon {team:"$(team)",slot:5,id:6,model:"totem_of_undying",name:"不死图腾 · 6 金币",desc:"手持抵挡一次致命伤害"}
 $function zq:shop/icon {team:"$(team)",slot:6,id:8,model:"glass",name:"脚下生桥 · 5 金币",desc:"5 秒内脚下生成玻璃；扛旗时不可用"}

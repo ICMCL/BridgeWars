@@ -8,6 +8,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestMainUtil;
@@ -21,8 +23,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.vehicle.minecart.MinecartChest;
 import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
@@ -67,6 +72,12 @@ public class HeldUseTest {
     static int score(ServerPlayer p, String holder, String objective) {
         var board = p.level().getScoreboard();
         return board.getPlayerScoreInfo(ScoreHolder.forNameOnly(holder), board.getObjective(objective)).value();
+    }
+
+    static String assetId(ItemStack stack) {
+        var eq = stack.get(DataComponents.EQUIPPABLE);
+        if (eq == null || eq.assetId().isEmpty()) return "";
+        return eq.assetId().get().identifier().toString();
     }
 
     static void use(ServerPlayer p, InteractionHand hand, int sequence) {
@@ -131,6 +142,32 @@ public class HeldUseTest {
             h.assertTrue(p.getInventory().countItem(Items.ARROW) == 6, "expected 6 arrows + 1 refill - 1 loaded");
             use(p, InteractionHand.MAIN_HAND, 3);
             h.assertTrue(!CrossbowItem.isCharged(p.getMainHandItem()), "loaded crossbow did not fire");
+
+            // Invisibility hides kit armor without changing armor value, enchantments, or dye; flag take clears it and restores armor.
+            command(p, "scoreboard players set @s zq_cls 1");
+            command(p, "function zq:player/switch");
+            command(p, "effect give @s minecraft:invisibility 60 0");
+        }).thenIdle(2).thenExecute(() -> {
+            for (var s : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                h.assertTrue(assetId(p.getItemBySlot(s)).equals("zq:invisible"), "not hidden: " + s);
+            }
+            h.assertTrue(p.getArmorValue() == 14
+                && p.getItemBySlot(EquipmentSlot.CHEST).get(DataComponents.ENCHANTMENTS).size() == 2
+                && p.getItemBySlot(EquipmentSlot.HEAD).get(DataComponents.DYED_COLOR) != null, "armor stats altered");
+            command(p, "scoreboard players set @s zq_cls 3");
+            command(p, "function zq:player/switch");
+        }).thenIdle(2).thenExecute(() -> {
+            h.assertTrue(assetId(p.getItemBySlot(EquipmentSlot.CHEST)).equals("zq:invisible") && p.getArmorValue() == 11,
+                "switched class armor not hidden");
+            command(p, "function zq:flag/take {f:\"blue\",t:\"red\"}");
+            h.assertTrue(!p.hasEffect(MobEffects.INVISIBILITY)
+                && BuiltInRegistries.ITEM.getKey(p.getItemBySlot(EquipmentSlot.HEAD).getItem()).toString().equals("minecraft:blue_banner")
+                && assetId(p.getItemBySlot(EquipmentSlot.CHEST)).equals("minecraft:leather"), "flag carrier invis state invalid");
+            command(p, "function zq:flag/untag");
+        }).thenIdle(1).thenExecute(() -> {
+            h.assertTrue(assetId(p.getItemBySlot(EquipmentSlot.HEAD)).equals("minecraft:leather")
+                && assetId(p.getItemBySlot(EquipmentSlot.CHEST)).equals("minecraft:chainmail")
+                && assetId(p.getItemBySlot(EquipmentSlot.FEET)).equals("minecraft:chainmail"), "armor not restored after untag");
             command(p, "say ZQ_PLAYER_OK");
         }).thenSucceed();
     }

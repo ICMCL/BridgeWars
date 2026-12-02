@@ -1,6 +1,7 @@
 effect clear @s speed
 effect clear @s jump_boost
 effect clear @s strength
+effect clear @s invisibility
 effect give @s slowness infinite 1 true
 effect give @s glowing infinite 0 true
 effect give @s mining_fatigue infinite 1 true
